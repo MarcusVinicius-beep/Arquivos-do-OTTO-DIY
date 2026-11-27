@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "author": "Projeto Grua",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-servo", "id": "servo_giro", "top": -110, "left": 240, "attrs": {} },
+    { "type": "wokwi-servo", "id": "servo_elev", "top": 10, "left": 240, "attrs": {} },
+    { "type": "wokwi-servo", "id": "servo_icamento", "top": 130, "left": 240, "attrs": {} },
+    { "type": "wokwi-pushbutton", "id": "fim_curso", "top": 240, "left": -140, "attrs": { "color": "blue" } },
+    { "type": "wokwi-led", "id": "led_alerta", "top": 230, "left": -50, "attrs": { "color": "red" } },
+    { "type": "wokwi-resistor", "id": "r_led", "top": 290, "left": -50, "rotate": 90, "attrs": { "value": "220" } },
+    { "type": "wokwi-buzzer", "id": "buzzer", "top": 230, "left": 30, "attrs": { "volume": "0.1" } },
+    { "type": "wokwi-potentiometer", "id": "sim_bateria", "top": 230, "left": 120, "attrs": {} }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "servo_giro:PWM", "esp:18", "orange", [ "h-40", "v145" ] ],
+    [ "servo_giro:V+", "esp:5V", "red", [ "h-20", "v300", "h-220" ] ],
+    [ "servo_giro:GND", "esp:GND.2", "black", [ "h-10", "v110" ] ],
+    [ "servo_elev:PWM", "esp:19", "orange", [ "h-50", "v35" ] ],
+    [ "servo_elev:V+", "esp:5V", "red", [ "h-20", "v180", "h-220" ] ],
+    [ "servo_elev:GND", "esp:GND.2", "black", [ "h-10", "v-10" ] ],
+    [ "servo_icamento:PWM", "esp:23", "orange", [ "h-60", "v-105" ] ],
+    [ "servo_icamento:V+", "esp:5V", "red", [ "h-20", "v60", "h-220" ] ],
+    [ "servo_icamento:GND", "esp:GND.2", "black", [ "h-10", "v-130" ] ],
+    [ "fim_curso:1.l", "esp:33", "green", [ "h0" ] ],
+    [ "fim_curso:2.r", "esp:GND.1", "black", [ "h0" ] ],
+    [ "led_alerta:A", "esp:25", "yellow", [ "v0" ] ],
+    [ "led_alerta:C", "r_led:1", "black", [ "v0" ] ],
+    [ "r_led:2", "esp:GND.1", "black", [ "v0" ] ],
+    [ "buzzer:1", "esp:26", "purple", [ "v0" ] ],
+    [ "buzzer:2", "esp:GND.1", "black", [ "v0" ] ],
+    [ "sim_bateria:SIG", "esp:34", "blue", [ "v0" ] ],
+    [ "sim_bateria:VCC", "esp:3V3", "red", [ "v0" ] ],
+    [ "sim_bateria:GND", "esp:GND.1", "black", [ "v0" ] ]
+  ],
+  "dependencies": {}
+}
