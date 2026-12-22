@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "author": "Robo Grua - Wokwi",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-servo", "id": "servo_giro", "top": -110, "left": 180, "attrs": { "hornColor": "yellow" } },
+    { "type": "wokwi-servo", "id": "servo_carretel", "top": 30, "left": 180, "attrs": { "hornColor": "cyan" } },
+    { "type": "wokwi-led", "id": "led1", "top": -60, "left": -120, "attrs": { "color": "green" } },
+    { "type": "wokwi-resistor", "id": "r1", "top": 10, "left": -140, "attrs": { "value": "220" } },
+    { "type": "wokwi-buzzer", "id": "bz1", "top": 80, "left": -140, "attrs": { "volume": "0.5" } },
+    { "type": "wokwi-text", "id": "txt1", "top": -140, "left": 180, "attrs": { "text": "GIRO (Pino 18)" } },
+    { "type": "wokwi-text", "id": "txt2", "top": 0, "left": 180, "attrs": { "text": "CARRETEL (Pino 19)" } }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+
+    [ "servo_giro:PWM", "esp:18", "orange", [ "h-40", "v130" ] ],
+    [ "servo_giro:V+", "esp:5V", "red", [ "h-20", "v240", "h-120" ] ],
+    [ "servo_giro:GND", "esp:GND.2", "black", [ "h-10", "v110" ] ],
+
+    [ "servo_carretel:PWM", "esp:19", "purple", [ "h-50", "v-20" ] ],
+    [ "servo_carretel:V+", "esp:5V", "red", [ "h-20", "v100", "h-120" ] ],
+    [ "servo_carretel:GND", "esp:GND.2", "black", [ "h-10", "v-30" ] ],
+
+    [ "esp:25", "r1:1", "green", [ "h-30", "v-40" ] ],
+    [ "r1:2", "led1:A", "green", [ "v-20" ] ],
+    [ "led1:C", "esp:GND.1", "black", [ "v160", "h60" ] ],
+
+    [ "esp:26", "bz1:2", "blue", [ "h-30", "v30" ] ],
+    [ "bz1:1", "esp:GND.1", "black", [ "h20", "v40" ] ]
+  ],
+  "dependencies": {}
+}
